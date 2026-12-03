@@ -812,6 +812,11 @@ function startGame() {
 
     gameOver = false;
 
+    // Clear all pressed keys
+    for (let key in keys) {
+        keys[key] = false;
+    }
+
     player.x = 450;
     player.y = 250;
 
