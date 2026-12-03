@@ -234,3 +234,19 @@ button:hover {
 button:active {
     transform: scale(0.97);
 }
+@media (max-width: 768px) {
+    .game-container {
+        width: 95%;
+        margin: 10px auto;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .hud {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
