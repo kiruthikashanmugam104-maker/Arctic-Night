@@ -68,6 +68,15 @@ header p {
     color: #ffffff;
 }
 
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
 /* Temperature */
 
 .bar {
