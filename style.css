@@ -251,3 +251,7 @@ button:active {
         gap: 10px;
     }
 }
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
