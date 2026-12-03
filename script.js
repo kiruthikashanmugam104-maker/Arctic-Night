@@ -509,6 +509,11 @@ function checkCampfires(deltaTime) {
     campfires.forEach(fire => {
 
         if (!fire.active) return;
+                // Campfire label
+        ctx.fillStyle = "#ffe58a";
+        ctx.font = "bold 12px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("HEAT", fire.x, fire.y - 40);
 
         const dx = player.x - fire.x;
         const dy = player.y - fire.y;
