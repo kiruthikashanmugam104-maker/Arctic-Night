@@ -774,9 +774,10 @@ function endGame(won) {
 
         overlayTitle.textContent = "🏆 YOU SURVIVED!";
 
-        overlayMessage.textContent =
-            "Congratulations! You survived both Arctic nights! Final Score: " + score +
-            " | Best Score: " + bestScore;
+        overlayMessage.innerHTML =
+            "Congratulations! You survived both Arctic nights!<br>" +
+            "Final Score: " + score +
+            "<br>Best Score: " + bestScore;
 
         startButton.textContent = "PLAY AGAIN";
 
@@ -784,9 +785,10 @@ function endGame(won) {
 
         overlayTitle.textContent = "❄ YOU FROZE!";
 
-        overlayMessage.textContent =
-            "The Arctic was too cold. You couldn't survive the night. Final Score: " + score +
-            " | Best Score: " + bestScore;
+        overlayMessage.innerHTML =
+            "The Arctic was too cold. You couldn't survive the night.<br>" +
+            "Final Score: " + score +
+            "<br>Best Score: " + bestScore;
 
         startButton.textContent = "TRY AGAIN";
 
