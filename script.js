@@ -26,6 +26,7 @@ let level = 1;
 let score = 0;
 let temperature = 100;
 let timeLeft = 60;
+let bestScore = Number(localStorage.getItem("arcticNightBestScore")) || 0;
 
 let lastTime = 0;
 let heatCooldown = 0;
@@ -742,6 +743,12 @@ function endGame(won) {
     gameRunning = false;
     gameOver = true;
 
+    // Update best score
+    if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("arcticNightBestScore", bestScore);
+    }
+
     overlay.style.display = "flex";
 
     if (won) {
@@ -749,7 +756,8 @@ function endGame(won) {
         overlayTitle.textContent = "🏆 YOU SURVIVED!";
 
         overlayMessage.textContent =
-            "Congratulations! You survived both Arctic nights! Final Score: " + score;
+            "Congratulations! You survived both Arctic nights! Final Score: " + score +
+            " | Best Score: " + bestScore;
 
         startButton.textContent = "PLAY AGAIN";
 
@@ -758,7 +766,8 @@ function endGame(won) {
         overlayTitle.textContent = "❄ YOU FROZE!";
 
         overlayMessage.textContent =
-            "The Arctic was too cold. You couldn't survive the night. Final Score: " + score;
+            "The Arctic was too cold. You couldn't survive the night. Final Score: " + score +
+            " | Best Score: " + bestScore;
 
         startButton.textContent = "TRY AGAIN";
 
