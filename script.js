@@ -614,14 +614,14 @@ function updateHUD() {
     levelDisplay.textContent = level;
 
     if (temperature < 30) {
+        temperatureText.style.color = "#ff3333";
 
         temperatureBar.style.background = "#ff3333";
 
     } else {
-
         temperatureBar.style.background =
             "linear-gradient(90deg, #ff4747, #ffcc55, #00e5ff)";
-
+        temperatureText.style.color = "";
     }
 
 }
