@@ -68,11 +68,15 @@ document.addEventListener("keyup", (event) => {
     keys[event.key.toLowerCase()] = false;
 
 });
-document.addEventListener("blur", () => {
+document.addEventListener("visibilitychange", () => {
 
-    for (let key in keys) {
-        keys[key] = false;
+    if (document.hidden) {
+        for (let key in keys) {
+            keys[key] = false;
+        }
     }
+
+});
 
 });
 
