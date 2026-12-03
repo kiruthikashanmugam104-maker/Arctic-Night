@@ -264,3 +264,11 @@ button:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 4px;
 }
+
+/* Keyboard Focus Effects */
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
