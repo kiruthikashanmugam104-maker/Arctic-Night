@@ -67,6 +67,13 @@ document.addEventListener("keyup", (event) => {
     keys[event.key.toLowerCase()] = false;
 
 });
+document.addEventListener("blur", () => {
+
+    for (let key in keys) {
+        keys[key] = false;
+    }
+
+});
 
 // RANDOM NUMBER
 
