@@ -614,8 +614,13 @@ function updateHUD() {
 
     scoreDisplay.textContent = score;
 
-    timerDisplay.textContent =
-        Math.ceil(timeLeft);
+    timerDisplay.textContent = Math.ceil(timeLeft);
+
+    if (timeLeft <= 10) {
+        timerDisplay.style.color = "#ff3333";
+    } else {
+        timerDisplay.style.color = "";
+    }
 
     levelDisplay.textContent = level;
 
