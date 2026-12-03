@@ -204,9 +204,9 @@ function drawSnow(deltaTime) {
 
     snowflakes.forEach(snow => {
 
-        snow.y += snow.speed * deltaTime;
+        snow.y += snow.speed * (level === 2 ? 1.8 : 1) * deltaTime;
 
-        snow.x -= level === 2 ? 45 * deltaTime : 10 * deltaTime;
+        snow.x -= level === 2 ? 90 * deltaTime : 10 * deltaTime;
 
         if (snow.y > HEIGHT) {
             snow.y = 0;
