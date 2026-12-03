@@ -80,3 +80,28 @@ Add your GitHub Pages link here after deployment.
 ---
 
 ⭐ If you like this project, consider giving the repository a star!
+
+## Testing
+
+The following features were tested:
+
+- Player movement
+- Temperature system
+- Campfire interactions
+- Score tracking
+- Countdown timer
+- Two-level gameplay
+- Obstacle collision
+- Game over and victory screens
+- Restart functionality
+- Best score storage
+
+## Project Status
+
+Completed and tested.
+
+## Future Improvements
+
+- Add more survival levels.
+- Introduce different environmental challenges.
+- Improve game visuals and animations.
