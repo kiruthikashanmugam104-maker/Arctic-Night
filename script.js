@@ -60,6 +60,7 @@ document.addEventListener("keydown", (event) => {
     keys[key] = true;
 
 });
+    if (!gameRunning) return;
 
 document.addEventListener("keyup", (event) => {
 
