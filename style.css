@@ -84,6 +84,7 @@ header p {
     background: linear-gradient(90deg, #ff4747, #ffcc55, #00e5ff);
     border-radius: 20px;
     transition: width 0.3s;
+    transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 /* Game Area */
