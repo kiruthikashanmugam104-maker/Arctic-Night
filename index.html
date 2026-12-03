@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Night | Survival Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <header>
+            <h1>❄ ARCTIC NIGHT</h1>
+            <p>Survive the freezing darkness.</p>
+        </header>
+
+        <div class="hud">
+
+            <div class="hud-item">
+                <span>🌡 TEMPERATURE</span>
+                <div class="bar">
+                    <div id="temperatureBar"></div>
+                </div>
+                <span id="temperatureText">100%</span>
+            </div>
+
+            <div class="hud-item">
+                <span>⭐ SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="hud-item">
+                <span>⏳ TIME</span>
+                <strong id="timer">60</strong>
+            </div>
+
+            <div class="hud-item">
+                <span>📍 LEVEL</span>
+                <strong id="level">1</strong>
+            </div>
+
+        </div>
+
+        <div class="game-area">
+
+            <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+            <div id="overlay" class="overlay">
+
+                <h2 id="overlayTitle">ARCTIC NIGHT</h2>
+
+                <p id="overlayMessage">
+                    The Arctic is freezing.
+                    Find campfires and survive the night!
+                </p>
+
+                <button id="startButton">START GAME</button>
+
+            </div>
+
+        </div>
+
+        <div class="instructions">
+
+            <div>
+                <h3>🎮 CONTROLS</h3>
+                <p>W / A / S / D or Arrow Keys – Move</p>
+            </div>
+
+            <div>
+                <h3>🔥 OBJECTIVE</h3>
+                <p>Find campfires to restore your temperature.</p>
+            </div>
+
+            <div>
+                <h3>❄ WARNING</h3>
+                <p>Don't let your temperature reach zero!</p>
+            </div>
+
+        </div>
+
+        <div class="bottom-controls">
+            <button id="restartButton">↻ RESTART GAME</button>
+        </div>
+
+        <footer>
+            <p>ARCTIC NIGHT © 2026 | SURVIVE THE COLD</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
