@@ -1,3 +1,9 @@
+// ==========================================
+// ARCTIC NIGHT - SURVIVAL GAME
+// ==========================================
+
+// CANVAS SETUP
+
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -11,7 +17,6 @@ const overlay = document.getElementById("overlay");
 const overlayTitle = document.getElementById("overlayTitle");
 const overlayMessage = document.getElementById("overlayMessage");
 const startButton = document.getElementById("startButton");
-
 const restartButton = document.getElementById("restartButton");
 
 const WIDTH = canvas.width;
@@ -26,7 +31,9 @@ let level = 1;
 let score = 0;
 let temperature = 100;
 let timeLeft = 60;
-let bestScore = Number(localStorage.getItem("arcticNightBestScore")) || 0;
+
+let bestScore =
+    Number(localStorage.getItem("arcticNightBestScore")) || 0;
 
 let lastTime = 0;
 let heatCooldown = 0;
@@ -45,7 +52,9 @@ let campfires = [];
 let snowflakes = [];
 let obstacles = [];
 
+// ==========================================
 // PLAYER MOVEMENT INPUT
+// ==========================================
 
 document.addEventListener("keydown", (event) => {
 
@@ -58,7 +67,9 @@ document.addEventListener("keydown", (event) => {
         event.preventDefault();
     }
 
-    if (!gameRunning) return;
+    if (!gameRunning) {
+        return;
+    }
 
     keys[key] = true;
 
@@ -70,23 +81,43 @@ document.addEventListener("keyup", (event) => {
 
 });
 
+// CLEAR KEYS WHEN PLAYER LEAVES THE TAB
+
 document.addEventListener("visibilitychange", () => {
 
     if (document.hidden) {
+
         for (let key in keys) {
             keys[key] = false;
         }
+
     }
 
 });
 
+// CLEAR KEYS WHEN WINDOW LOSES FOCUS
+
+window.addEventListener("blur", () => {
+
+    for (let key in keys) {
+        keys[key] = false;
+    }
+
+});
+
+// ==========================================
 // RANDOM NUMBER
+// ==========================================
 
 function random(min, max) {
+
     return Math.random() * (max - min) + min;
+
 }
 
+// ==========================================
 // CREATE SNOW
+// ==========================================
 
 function createSnow() {
 
@@ -107,7 +138,9 @@ function createSnow() {
 
 }
 
+// ==========================================
 // CREATE CAMPFIRES
+// ==========================================
 
 function createCampfires() {
 
@@ -138,7 +171,9 @@ function createCampfires() {
 
 }
 
+// ==========================================
 // CREATE OBSTACLES
+// ==========================================
 
 function createObstacles() {
 
@@ -162,7 +197,9 @@ function createObstacles() {
 
 }
 
+// ==========================================
 // DRAW BACKGROUND
+// ==========================================
 
 function drawBackground() {
 
@@ -202,19 +239,24 @@ function drawBackground() {
 
 }
 
+// ==========================================
 // DRAW SNOW
+// ==========================================
 
 function drawSnow(deltaTime) {
 
     snowflakes.forEach(snow => {
 
-        snow.y += snow.speed * (level === 2 ? 1.8 : 1) * deltaTime;
+        snow.y += snow.speed *
+            (level === 2 ? 1.8 : 1) * deltaTime;
 
         snow.x -= level === 2 ? 90 * deltaTime : 10 * deltaTime;
 
         if (snow.y > HEIGHT) {
+
             snow.y = 0;
             snow.x = random(0, WIDTH);
+
         }
 
         if (snow.x < 0) {
@@ -239,7 +281,9 @@ function drawSnow(deltaTime) {
 
 }
 
+// ==========================================
 // DRAW CAMPFIRES
+// ==========================================
 
 function drawCampfires() {
 
@@ -310,11 +354,21 @@ function drawCampfires() {
 
         ctx.fill();
 
+        // Campfire label
+
+        ctx.fillStyle = "#ffe58a";
+        ctx.font = "bold 12px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("HEAT", fire.x, fire.y - 40);
+
     });
 
 }
 
+// ==========================================
 // DRAW OBSTACLES
+// ==========================================
 
 function drawObstacles() {
 
@@ -348,22 +402,26 @@ function drawObstacles() {
             obstacle.width - 44,
             obstacle.height - 44
         );
-        // Ice obstacle border
-    ctx.strokeStyle = "#d9f3ff";
-    ctx.lineWidth = 3;
 
-    ctx.strokeRect(
-        obstacle.x,
-        obstacle.y,
-        obstacle.width,
-        obstacle.height
-);
+        // Ice obstacle border
+
+        ctx.strokeStyle = "#d9f3ff";
+        ctx.lineWidth = 3;
+
+        ctx.strokeRect(
+            obstacle.x,
+            obstacle.y,
+            obstacle.width,
+            obstacle.height
+        );
 
     });
 
 }
 
+// ==========================================
 // DRAW PLAYER
+// ==========================================
 
 function drawPlayer() {
 
@@ -439,7 +497,9 @@ function drawPlayer() {
 
 }
 
+// ==========================================
 // COLLISION DETECTION
+// ==========================================
 
 function isColliding(x, y) {
 
@@ -473,7 +533,9 @@ function isColliding(x, y) {
 
 }
 
+// ==========================================
 // MOVE PLAYER
+// ==========================================
 
 function movePlayer(deltaTime) {
 
@@ -497,6 +559,8 @@ function movePlayer(deltaTime) {
     const newX = player.x + dx * player.speed * deltaTime;
     const newY = player.y + dy * player.speed * deltaTime;
 
+    // Horizontal movement
+
     if (
         newX > 18 &&
         newX < WIDTH - 18 &&
@@ -504,6 +568,8 @@ function movePlayer(deltaTime) {
     ) {
         player.x = newX;
     }
+
+    // Vertical movement
 
     if (
         newY > 30 &&
@@ -515,7 +581,9 @@ function movePlayer(deltaTime) {
 
 }
 
+// ==========================================
 // CAMPFIRE INTERACTION
+// ==========================================
 
 function checkCampfires(deltaTime) {
 
@@ -524,11 +592,6 @@ function checkCampfires(deltaTime) {
     campfires.forEach(fire => {
 
         if (!fire.active) return;
-                // Campfire label
-        ctx.fillStyle = "#ffe58a";
-        ctx.font = "bold 12px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("HEAT", fire.x, fire.y - 40);
 
         const dx = player.x - fire.x;
         const dy = player.y - fire.y;
@@ -550,8 +613,6 @@ function checkCampfires(deltaTime) {
 
             updateHUD();
 
-            // Campfire message
-
             showMessage("🔥 HEAT RESTORED! +10 POINTS");
 
         }
@@ -560,7 +621,9 @@ function checkCampfires(deltaTime) {
 
 }
 
-// MESSAGE
+// ==========================================
+// MESSAGE SYSTEM
+// ==========================================
 
 let message = "";
 let messageTime = 0;
@@ -572,7 +635,9 @@ function showMessage(text) {
 
 }
 
+// ==========================================
 // DRAW MESSAGE
+// ==========================================
 
 function drawMessage(deltaTime) {
 
@@ -594,7 +659,9 @@ function drawMessage(deltaTime) {
 
 }
 
+// ==========================================
 // LEVEL 2 HAZARDS
+// ==========================================
 
 function applyHazards(deltaTime) {
 
@@ -612,7 +679,9 @@ function applyHazards(deltaTime) {
 
 }
 
+// ==========================================
 // UPDATE HUD
+// ==========================================
 
 function updateHUD() {
 
@@ -621,41 +690,63 @@ function updateHUD() {
         Math.min(100, temperature)
     );
 
+    // Temperature bar
+
     temperatureBar.style.width = temperature + "%";
 
     temperatureText.textContent =
         Math.ceil(temperature) + "%";
 
+    // Score
+
     scoreDisplay.textContent = score;
+
+    // Timer
 
     timerDisplay.textContent = Math.ceil(timeLeft);
 
     if (timeLeft <= 10) {
+
         timerDisplay.style.color = "#ff3333";
+
     } else {
+
         timerDisplay.style.color = "";
+
     }
+
+    // Level
 
     levelDisplay.textContent = level;
 
+    // Low temperature warning
+
     if (temperature < 30) {
+
         temperatureText.style.color = "#ff3333";
 
         temperatureBar.style.background = "#ff3333";
 
     } else {
+
         temperatureBar.style.background =
             "linear-gradient(90deg, #ff4747, #ffcc55, #00e5ff)";
+
         temperatureText.style.color = "";
+
     }
 
 }
 
+// ==========================================
 // UPDATE GAME
+// ==========================================
 
 function update(deltaTime) {
 
     if (!gameRunning) return;
+
+    // Player movement
 
     movePlayer(deltaTime);
 
@@ -663,11 +754,11 @@ function update(deltaTime) {
 
     temperature -= 1.5 * deltaTime;
 
-    // Check campfire
+    // Campfire interaction
 
     checkCampfires(deltaTime);
 
-    // Level 2 hazard
+    // Level 2 hazards
 
     applyHazards(deltaTime);
 
@@ -675,11 +766,11 @@ function update(deltaTime) {
 
     timeLeft -= deltaTime;
 
-    // HUD
+    // Update HUD
 
     updateHUD();
 
-    // Game over
+    // Game over condition
 
     if (temperature <= 0) {
 
@@ -707,7 +798,9 @@ function update(deltaTime) {
 
 }
 
+// ==========================================
 // DRAW GAME
+// ==========================================
 
 function draw(deltaTime) {
 
@@ -725,7 +818,9 @@ function draw(deltaTime) {
 
 }
 
+// ==========================================
 // LEVEL 2
+// ==========================================
 
 function startLevelTwo() {
 
@@ -738,11 +833,15 @@ function startLevelTwo() {
         temperature
     );
 
-    // Restore campfires for level 2
+    // Restore campfires
 
     createCampfires();
 
+    // Create ice obstacles
+
     createObstacles();
+
+    // Reset player position
 
     player.x = 450;
     player.y = 250;
@@ -755,7 +854,9 @@ function startLevelTwo() {
 
 }
 
+// ==========================================
 // END GAME
+// ==========================================
 
 function endGame(won) {
 
@@ -763,9 +864,16 @@ function endGame(won) {
     gameOver = true;
 
     // Update best score
+
     if (score > bestScore) {
+
         bestScore = score;
-        localStorage.setItem("arcticNightBestScore", bestScore);
+
+        localStorage.setItem(
+            "arcticNightBestScore",
+            bestScore
+        );
+
     }
 
     overlay.style.display = "flex";
@@ -796,9 +904,13 @@ function endGame(won) {
 
 }
 
+// ==========================================
 // START GAME
+// ==========================================
 
 function startGame() {
+
+    // Reset game variables
 
     level = 1;
 
@@ -814,22 +926,34 @@ function startGame() {
 
     gameOver = false;
 
-    // Clear all pressed keys
+    // Clear pressed keyboard keys
+
     for (let key in keys) {
+
         keys[key] = false;
+
     }
+
+    // Reset player position
 
     player.x = 450;
     player.y = 250;
 
+    // Create game objects
+
     createSnow();
+
     createCampfires();
 
     obstacles = [];
 
+    // Update screen
+
     updateHUD();
 
     overlay.style.display = "none";
+
+    // Start gameplay
 
     gameRunning = true;
 
@@ -839,11 +963,15 @@ function startGame() {
 
 }
 
+// ==========================================
 // MAIN GAME LOOP
+// ==========================================
 
 function gameLoop(timestamp) {
 
     if (!gameRunning) return;
+
+    // Calculate time difference
 
     let deltaTime = (timestamp - lastTime) / 1000;
 
@@ -853,9 +981,15 @@ function gameLoop(timestamp) {
 
     deltaTime = Math.min(deltaTime, 0.05);
 
+    // Update game
+
     update(deltaTime);
 
+    // Draw game
+
     draw(deltaTime);
+
+    // Continue game loop
 
     if (gameRunning) {
 
@@ -865,18 +999,30 @@ function gameLoop(timestamp) {
 
 }
 
+// ==========================================
 // BUTTON EVENTS
+// ==========================================
+
+// Start button
 
 startButton.addEventListener("click", startGame);
 
+// Restart button
+
 restartButton.addEventListener("click", startGame);
 
+// ==========================================
 // INITIAL SCREEN
+// ==========================================
 
 createSnow();
 
 drawBackground();
+
 drawSnow(0);
+
 drawCampfires();
+
 drawPlayer();
+
 updateHUD();
