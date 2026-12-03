@@ -58,16 +58,18 @@ document.addEventListener("keydown", (event) => {
         event.preventDefault();
     }
 
+    if (!gameRunning) return;
+
     keys[key] = true;
 
 });
-    if (!gameRunning) return;
 
 document.addEventListener("keyup", (event) => {
 
     keys[event.key.toLowerCase()] = false;
 
 });
+
 document.addEventListener("visibilitychange", () => {
 
     if (document.hidden) {
@@ -75,8 +77,6 @@ document.addEventListener("visibilitychange", () => {
             keys[key] = false;
         }
     }
-
-});
 
 });
 
