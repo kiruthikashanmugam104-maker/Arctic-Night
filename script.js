@@ -344,6 +344,16 @@ function drawObstacles() {
             obstacle.width - 44,
             obstacle.height - 44
         );
+        // Ice obstacle border
+    ctx.strokeStyle = "#d9f3ff";
+    ctx.lineWidth = 3;
+
+    ctx.strokeRect(
+        obstacle.x,
+        obstacle.y,
+        obstacle.width,
+        obstacle.height
+);
 
     });
 
